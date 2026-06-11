@@ -1,0 +1,13 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.local
+.DS_Store
+.claude/
+.antigravitycli/
+outputs/
+app/agent_pages/data/last_blackboard.json

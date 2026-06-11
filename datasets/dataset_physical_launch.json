@@ -1,0 +1,43 @@
+[
+  {
+    "input": {
+      "task_input": {
+        "brief": "We are launching SmartFrame, a AI-powered digital picture frame with on-device photo curation and ambient display. Target: US households with smart home setups. Evaluate go-to-market.",
+        "product_name": "SmartFrame",
+        "category": "consumer-electronics",
+        "geography": "US",
+        "buyer": "tech-savvy homeowners aged 30–55"
+      },
+      "product_profile": {
+        "name": "SmartFrame",
+        "category": "consumer-electronics",
+        "geography": "US",
+        "buyer": "tech-savvy homeowners aged 30–55",
+        "primary_decision": "go/no-go and channel selection"
+      }
+    },
+    "output": {
+      "final_brief": {
+        "executive_summary": "SmartFrame enters an established but innovation-ready category where AI differentiation is a clear opportunity.",
+        "recommendation": "Go — launch DTC with Amazon and Best Buy secondary. Price at $249 with a $4.99/mo cloud subscription.",
+        "sections": {
+          "competitive_landscape": "Aura Frames ($200–$280), Skylight ($159–$189), Amazon Echo Show (adjacent). Premium tier is $250–$350.",
+          "customer_segments": "Primary: gift givers (occasions-driven, price insensitive). Secondary: smart home enthusiasts (feature-driven).",
+          "pricing_anchors": "$199–$299 is the sweet spot; subscription at $4.99/mo aligns with Aura's model.",
+          "channels": "DTC (owned margin), Amazon (volume), Best Buy (consideration), Facebook/Instagram (gift-driven ads).",
+          "trends": "Smart home device adoption growing; AI photo curation is a novel differentiator vs. existing frames.",
+          "risks_and_barriers": "Supply chain risk (chip shortage history), gift category seasonality, returns rate for connected devices."
+        },
+        "caveats": ["Holiday seasonality means Q4 launch timing is critical"],
+        "addressed_challenges": ["Added gift-buyer segment analysis per skeptic challenge"],
+        "decision_question_answers": {}
+      }
+    },
+    "metadata": {
+      "product_type": "physical",
+      "geography": "US",
+      "difficulty": "medium",
+      "dataset": "dataset_physical_launch"
+    }
+  }
+]

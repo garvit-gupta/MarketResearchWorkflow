@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Tooling / OS
+.pytest_cache/
+.DS_Store
+.claude/
+.antigravitycli/
+
+# Runtime artifacts
+outputs/
+app/agent_pages/data/last_blackboard.json

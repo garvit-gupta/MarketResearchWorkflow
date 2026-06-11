@@ -1,0 +1,90 @@
+[
+  {
+    "input": {
+      "task_input": {
+        "brief": "We are launching Gemma-Local, a compact open-weight LLM optimised for on-device inference on MacBooks and Linux workstations. Evaluate the market opportunity for a developer-focused launch in the US.",
+        "product_name": "Gemma-Local",
+        "category": "local-LLM",
+        "geography": "US",
+        "buyer": "ML engineers, indie developers"
+      },
+      "product_profile": {
+        "name": "Gemma-Local",
+        "category": "local-LLM",
+        "geography": "US",
+        "buyer": "ML engineers, indie developers",
+        "primary_decision": "go/no-go for Q3 developer-focused launch"
+      }
+    },
+    "output": {
+      "final_brief": {
+        "executive_summary": "Gemma-Local enters a fast-growing but fragmented on-device LLM market with strong developer demand and clear pricing anchors.",
+        "recommendation": "Go — launch as freemium with a $9/mo Pro tier targeting ML engineers.",
+        "sections": {
+          "competitive_landscape": "Competitors include Ollama (open-source runner), LM Studio (desktop GUI), and llama.cpp (C++ engine). All are free or freemium.",
+          "customer_segments": "Primary: ML engineers at tech companies (pain: API cost, latency). Secondary: indie developers (pain: privacy, offline access).",
+          "pricing_anchors": "Market floor is $0 (open-source); ceiling ~$30/mo. Freemium + $9/mo Pro tier is the natural anchor.",
+          "channels": "GitHub, HackerNews, developer Twitter/X, PyPI.",
+          "trends": "Growing interest in privacy-first AI; Apple Silicon enabling fast local inference.",
+          "risks_and_barriers": "Model weight licensing (medium), fragmented runtime ecosystem (low)."
+        },
+        "caveats": ["Trend claims rely on only 2 sources — treat with caution"],
+        "addressed_challenges": ["Added cloud-only LLM API alternatives to competitive analysis"],
+        "decision_question_answers": {
+          "What is the realistic TAM?": "Estimated $200M–$500M addressable for on-device developer tooling in the US by 2026.",
+          "Who are the top 5 direct competitors?": "Ollama, LM Studio, llama.cpp, GPT4All, Jan.ai.",
+          "What pricing model maximises adoption?": "Freemium with a $9/mo Pro tier.",
+          "Which channels have highest conversion?": "GitHub + HackerNews for initial traction; PyPI for distribution.",
+          "What are the top 3 launch risks?": "1) Model weight licensing, 2) Apple Silicon dependency assumption, 3) Trend data undersampled."
+        }
+      }
+    },
+    "metadata": {
+      "product_type": "llm",
+      "geography": "US",
+      "difficulty": "medium",
+      "dataset": "dataset_llm_launch"
+    }
+  },
+  {
+    "input": {
+      "task_input": {
+        "brief": "We are launching LexAI, a legal document analysis assistant powered by a fine-tuned LLM. Target market: US mid-market law firms. Evaluate go-to-market strategy.",
+        "product_name": "LexAI",
+        "category": "legal-LLM",
+        "geography": "US",
+        "buyer": "law firm partners and associates"
+      },
+      "product_profile": {
+        "name": "LexAI",
+        "category": "legal-LLM",
+        "geography": "US",
+        "buyer": "law firm partners and associates",
+        "primary_decision": "go/no-go and channel selection"
+      }
+    },
+    "output": {
+      "final_brief": {
+        "executive_summary": "LexAI addresses a high-value, underserved segment within legal tech where LLM adoption is early but accelerating.",
+        "recommendation": "Go — prioritise ABA-accredited conference sponsorships and law school partnerships over direct outbound.",
+        "sections": {
+          "competitive_landscape": "Harvey AI, Casetext (acquired by Thomson Reuters), and Lexis+ AI are the primary competitors. All enterprise-priced.",
+          "customer_segments": "Mid-market law firms (50–500 attorneys) are underserved by enterprise tools and price-sensitive to big-vendor pricing.",
+          "pricing_anchors": "$500–$2000/seat/mo is the enterprise range; $150–$300/seat/mo targets mid-market.",
+          "channels": "Legal conferences (ABA, ILTA), law school programs, bar association partnerships.",
+          "trends": "Post-ChatGPT legal AI adoption is accelerating; regulatory scrutiny on AI-generated legal work is increasing.",
+          "risks_and_barriers": "Regulatory risk (AI-generated legal advice liability), data privacy (attorney-client privilege), slow procurement cycles."
+        },
+        "caveats": ["Regulatory landscape for AI in law is evolving — legal counsel review required before launch"],
+        "addressed_challenges": ["Added liability and privilege analysis per skeptic challenge"],
+        "decision_question_answers": {}
+      }
+    },
+    "metadata": {
+      "product_type": "llm",
+      "geography": "US",
+      "difficulty": "hard",
+      "dataset": "dataset_llm_launch"
+    }
+  }
+]

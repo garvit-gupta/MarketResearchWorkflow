@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Pages — SurfCoders</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --panel: #151823;
+      --panel-2: #10131c;
+      --border: #262b3a;
+      --text: #e6e9f0;
+      --muted: #8a93a8;
+      --accent: #5f7bff;
+      --accent-2: #9d6bff;
+      --good: #5ddc8a;
+      --warn: #ffb454;
+      --bad: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px 16px 60px;
+    }
+    .container { max-width: 1320px; margin: 0 auto; }
+    header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 8px; }
+    h1 { font-size: 1.5rem; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+    h2 { font-size: 1.05rem; margin: 0 0 12px; font-weight: 600; }
+    h3 { font-size: 0.9rem; margin: 0 0 8px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .subtitle { color: var(--muted); font-size: 0.88rem; }
+
+    .layout { display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .panel + .panel { margin-top: 14px; }
+
+    /* Sidebar */
+    .sidebar .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .stat .num { font-size: 1.3rem; font-weight: 700; }
+    .stat .lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .sidebar hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+    .sidebar .caption { font-size: 0.78rem; color: var(--muted); margin: 4px 0 8px; }
+    .danger-title { color: var(--bad); font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; }
+    label.checkbox { display: flex; gap: 6px; align-items: flex-start; font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; cursor: pointer; }
+    label.checkbox input { margin-top: 2px; }
+
+    /* Buttons */
+    button {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    button.danger { background: var(--bad); }
+    button.small { padding: 5px 10px; font-size: 0.78rem; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.full { width: 100%; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      background: transparent; border: none; border-bottom: 2px solid transparent;
+      color: var(--muted); padding: 10px 14px; font-weight: 600; font-size: 0.9rem;
+      border-radius: 0; cursor: pointer;
+    }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* DAG */
+    .dag-row { display: flex; align-items: center; overflow-x: auto; padding: 12px 4px 18px; gap: 0; }
+    .dag-node {
+      flex: 0 0 auto; min-width: 110px; border-radius: 10px; padding: 10px 12px;
+      text-align: center; cursor: pointer; border: 2px solid transparent; color: #fff;
+      transition: transform 0.08s ease;
+    }
+    .dag-node:hover { transform: translateY(-2px); }
+    .dag-node.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(95,123,255,0.25); }
+    .dag-node .dn-name { font-size: 0.78rem; font-weight: 700; white-space: pre-line; line-height: 1.2; }
+    .dag-node .dn-meta { font-size: 0.7rem; opacity: 0.9; margin-top: 4px; }
+    .dag-arrow { flex: 0 0 auto; color: var(--muted); padding: 0 6px; font-size: 1.1rem; }
+    .dag-legend { font-size: 0.78rem; color: var(--muted); margin: -8px 0 16px; }
+
+    /* Detail panel */
+    .detail-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .detail-header h2 { margin: 0; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 700; color: #fff;
+    }
+    .badge.muted { background: #232a40; color: var(--text); }
+
+    .subtabs { display: flex; gap: 6px; margin: 12px 0 14px; flex-wrap: wrap; }
+    .subtab-btn {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .subtab-btn.active { color: var(--text); border-color: var(--accent); }
+
+    /* Metrics */
+    .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .metric { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .metric .m-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric .m-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+
+    /* Forms */
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"], input[type="email"], textarea, select {
+      width: 100%; background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+      font-size: 0.88rem; font-family: inherit; margin-bottom: 10px;
+    }
+    textarea { min-height: 90px; resize: vertical; line-height: 1.45; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 700px) { .row, .row3 { grid-template-columns: 1fr; } }
+    .radio-group { display: flex; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+    .radio-group label { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text); margin-bottom: 0; cursor: pointer; }
+    .radio-group input { width: auto; margin: 0; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-bottom: 12px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr.head-row { background: rgba(95,123,255,0.08); }
+
+    /* Misc */
+    pre, code {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.8rem; line-height: 1.5;
+    }
+    pre {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+      color: #c8cee0; max-height: 360px;
+    }
+    code { background: var(--panel-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+    details { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+    details summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; }
+    .empty { color: var(--muted); font-style: italic; font-size: 0.88rem; }
+    .caption { color: var(--muted); font-size: 0.8rem; }
+    .section { margin-bottom: 18px; }
+    .progress { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; height: 18px; overflow: hidden; position: relative; margin-bottom: 4px; }
+    .progress .bar { background: linear-gradient(135deg, var(--accent), var(--accent-2)); height: 100%; }
+    .progress .ptext { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 600; }
+    .toast-area { position: fixed; bottom: 16px; right: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 50; max-width: 360px; }
+    .toast {
+      padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; border: 1px solid var(--border);
+      background: var(--panel); box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    }
+    .toast.success { border-color: var(--good); color: var(--good); }
+    .toast.error { border-color: var(--bad); color: var(--bad); }
+    .toast.info { border-color: var(--accent); color: var(--text); }
+    .container-box { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--panel-2); margin-bottom: 12px; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: var(--panel-2); border: 1px solid var(--border); margin-right: 6px; }
+    .open-flag { border-left: 3px solid var(--warn); }
+    ul.tight { margin: 4px 0; padding-left: 20px; }
+    ul.tight li { font-size: 0.85rem; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Agent Pages</h1>
+      <div class="subtitle">Self-improvement dashboard for the market-research agent pipeline</div>
+    </div>
+    <div><a href="/">&larr; Pipeline runner</a></div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="panel">
+        <h3>Overview</h3>
+        <div class="stat-grid" id="sidebar-stats"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Phoenix Inspector</h3>
+        <p class="caption">Reads real traces from Arize Phoenix and proposes fixes for agents under budget.</p>
+        <button class="full" id="run-inspector-all">Run Phoenix Inspector on all agents</button>
+      </div>
+
+      <div class="panel">
+        <h3>About</h3>
+        <p class="caption">Scores fill in on the next pipeline run.</p>
+        <p class="caption">DB: <code>app/agent_pages/data/pages.db</code></p>
+      </div>
+
+      <div class="panel">
+        <div class="danger-title">⚠ Danger zone</div>
+        <p class="caption">Wipes the local agent-pages DB (all iterations, images, runs) and deletes all Phoenix traces for this project.</p>
+        <label class="checkbox">
+          <input type="checkbox" id="reset-confirm">
+          <span>I understand this cannot be undone</span>
+        </label>
+        <button class="full danger" id="reset-pipeline-btn" disabled>Reset entire pipeline</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="playground">Pages &amp; Playground</button>
+        <button class="tab-btn" data-tab="registry">Image Registry</button>
+        <button class="tab-btn" data-tab="runs">Run History</button>
+      </div>
+
+      <!-- Playground -->
+      <div class="tab-content active" id="tab-playground">
+        <div class="panel">
+          <h2>Pipeline Playground</h2>
+          <p class="caption">
+            Click an agent to inspect its current prompt, run history and the latest LLM input/output from
+            Phoenix. Re-run the agent and everything downstream with its current HEAD prompt, then promote
+            if the scores look good.
+          </p>
+          <div class="dag-row" id="dag-row"></div>
+          <div class="dag-legend">🟢 ≥ 0.85 &nbsp; 🟡 ≥ 0.65 &nbsp; 🔴 &lt; 0.65 &nbsp; ⬜ no data</div>
+        </div>
+        <div class="panel" id="detail-panel" style="display:none"></div>
+        <div class="panel" id="detail-empty">
+          <p class="empty">⬆ Click an agent above to inspect it.</p>
+        </div>
+      </div>
+
+      <!-- Image Registry -->
+      <div class="tab-content" id="tab-registry">
+        <div class="panel">
+          <h2>Image Registry</h2>
+          <p class="caption">Every time a page is promoted, an immutable Image Record is created here.</p>
+          <div id="registry-content"></div>
+        </div>
+      </div>
+
+      <!-- Run History -->
+      <div class="tab-content" id="tab-runs">
+        <div class="panel">
+          <h2>Run History</h2>
+          <p class="caption">Every pipeline execution, with its scores and the active image version per agent.</p>
+          <div id="runs-content"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-area" id="toast-area"></div>
+
+<script src="/static/agent_pages.js"></script>
+</body>
+</html>

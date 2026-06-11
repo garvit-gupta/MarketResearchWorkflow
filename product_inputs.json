@@ -1,0 +1,72 @@
+{
+  "lashcomb_pro": {
+    "brief": "We are launching 'LashComb Pro', a 2-in-1 heated eyelash curler with an integrated precision comb that eliminates clumping during curling. Evaluate the US market opportunity, focusing on beauty-tech competitors, pricing anchors, and safety/clumping efficacy.",
+    "product_name": "LashComb Pro",
+    "category": "beauty-electronics",
+    "geography": "US",
+    "buyer": "Beauty enthusiasts, makeup artists, Gen Z/Millennial beauty consumers"
+  },
+  "glowpatch": {
+    "brief": "We are launching 'GlowPatch', a wearable LED face mask for at-home red-light and near-infrared skin therapy targeting anti-aging and acne reduction. Evaluate the US DTC market opportunity vs. clinical spa channel.",
+    "product_name": "GlowPatch",
+    "category": "beauty-wellness-device",
+    "geography": "US",
+    "buyer": "Women 28-50 interested in anti-aging skincare, spa-at-home trend"
+  },
+  "soundsleep_pod": {
+    "brief": "We are launching 'SoundSleep Pod', a sleep-focused bedside device combining white noise, circadian lighting, and a CO2/temperature sensor to optimise sleep environment. Evaluate the US smart home and sleep-tech market.",
+    "product_name": "SoundSleep Pod",
+    "category": "consumer-electronics",
+    "geography": "US",
+    "buyer": "Adults 25-45 with sleep issues, smart home adopters, wellness-focused consumers"
+  },
+  "petcam_360": {
+    "brief": "We are launching 'PetCam 360', an AI-powered rotating pet camera with treat dispenser, two-way audio, and anomaly detection alerts. Evaluate the US pet-tech market opportunity and channel strategy.",
+    "product_name": "PetCam 360",
+    "category": "pet-technology",
+    "geography": "US",
+    "buyer": "Dog and cat owners aged 25-45, remote workers, dual-income households"
+  },
+  "contractiq": {
+    "brief": "We are launching 'ContractIQ', a contract review and risk-flagging LLM assistant for in-house legal teams at mid-market US companies, integrating with DocuSign and Google Drive. Evaluate go-to-market and competitive positioning.",
+    "product_name": "ContractIQ",
+    "category": "legal-LLM",
+    "geography": "US",
+    "buyer": "In-house legal counsel and operations teams at companies with 200-2000 employees"
+  },
+  "clinicnote_ai": {
+    "brief": "We are launching 'ClinicNote AI', an ambient clinical documentation assistant that listens to patient-physician conversations and auto-generates structured SOAP notes into the EHR. Evaluate the US primary care and urgent care market.",
+    "product_name": "ClinicNote AI",
+    "category": "medical-LLM",
+    "geography": "US",
+    "buyer": "Primary care physicians, urgent care clinics, independent medical practices"
+  },
+  "fraudlens": {
+    "brief": "We are launching 'FraudLens', a real-time transaction fraud detection API for US fintech startups and neobanks using behavioural biometrics and graph-based anomaly detection. Evaluate pricing strategy, competitive landscape, and enterprise sales motion.",
+    "product_name": "FraudLens",
+    "category": "fintech-fraud-prevention",
+    "geography": "US",
+    "buyer": "CTOs and risk teams at neobanks, payment processors, and fintech startups"
+  },
+  "brewbot_home": {
+    "brief": "We are launching 'BrewBot Home', a countertop automated craft beer brewing appliance using pre-measured ingredient pods and a companion app for recipe control. Evaluate the US homebrewing and kitchen-gadget market opportunity.",
+    "product_name": "BrewBot Home",
+    "category": "kitchen-appliance",
+    "geography": "US",
+    "buyer": "Craft beer enthusiasts aged 25-45, home cooks, gift buyers"
+  },
+  "formcoach": {
+    "brief": "We are launching 'FormCoach', a wearable clip-on sensor for weightlifters using IMU data and an on-device model to detect rep quality, flag injury risk, and give real-time audio cues. Evaluate the US fitness-tech market.",
+    "product_name": "FormCoach",
+    "category": "fitness-wearable",
+    "geography": "US",
+    "buyer": "Recreational weightlifters aged 20-40, personal trainers, boutique gym owners"
+  },
+  "refillr": {
+    "brief": "We are launching 'Refillr', a DTC household cleaning concentrate subscription where customers receive a reusable bottle and monthly concentrate pods that reduce plastic waste by 90%. Evaluate the US eco-cleaning market and subscription channel strategy.",
+    "product_name": "Refillr",
+    "category": "sustainable-consumer-goods",
+    "geography": "US",
+    "buyer": "Environmentally conscious households, millennial homeowners, parents aged 28-45"
+  }
+}

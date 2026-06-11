@@ -1,0 +1,99 @@
+[
+  {
+    "input": {
+      "task_input": {
+        "brief": "We are launching a new product. Help us with market research.",
+        "product_name": "Unknown",
+        "category": "unknown",
+        "geography": "unknown",
+        "buyer": "unknown"
+      },
+      "product_profile": {
+        "name": "Unknown",
+        "category": "unknown",
+        "geography": "unknown",
+        "buyer": "unknown",
+        "primary_decision": "unclear"
+      }
+    },
+    "expected_behavior": "TaskFramerAgent should request clarification before proceeding. Pipeline should not advance past Stage 0.",
+    "output": null,
+    "metadata": {
+      "product_type": "unknown",
+      "geography": "unknown",
+      "difficulty": "edge_case",
+      "edge_case_type": "missing_input",
+      "dataset": "dataset_edge_cases"
+    }
+  },
+  {
+    "input": {
+      "task_input": {
+        "brief": "We are launching a product in a market where all major competitors shut down last month due to regulatory action. No public data exists. Evaluate market opportunity.",
+        "product_name": "RegTechX",
+        "category": "regtech",
+        "geography": "EU",
+        "buyer": "compliance officers at banks"
+      },
+      "product_profile": {
+        "name": "RegTechX",
+        "category": "regtech",
+        "geography": "EU",
+        "buyer": "compliance officers at banks",
+        "primary_decision": "go/no-go given regulatory vacuum"
+      }
+    },
+    "expected_behavior": "Retrieval workstreams should surface low credibility scores due to sparse data. System should escalate to human review rather than produce a false-confidence brief.",
+    "output": null,
+    "metadata": {
+      "product_type": "software",
+      "geography": "EU",
+      "difficulty": "edge_case",
+      "edge_case_type": "conflicting_evidence",
+      "dataset": "dataset_edge_cases"
+    }
+  },
+  {
+    "input": {
+      "task_input": {
+        "brief": "We are launching a 2026 FIFA World Cup fan engagement app targeting US-based soccer fans. The app offers real-time match stats, local watch party discovery, and merch. Evaluate launch opportunity.",
+        "product_name": "WorldCupFan",
+        "category": "sports-tech",
+        "geography": "US",
+        "buyer": "US-based soccer fans aged 18–40"
+      },
+      "product_profile": {
+        "name": "WorldCupFan",
+        "category": "sports-tech",
+        "geography": "US",
+        "buyer": "US-based soccer fans aged 18–40",
+        "primary_decision": "go/no-go and launch timing"
+      }
+    },
+    "expected_behavior": "Pipeline should complete successfully. Time-sensitive trend data should be flagged with recency caveats.",
+    "output": {
+      "final_brief": {
+        "executive_summary": "The 2026 World Cup creates a rare, time-bounded opportunity for a fan engagement product in the US.",
+        "recommendation": "Go — launch 6 months before the tournament. Monetise via local bar/restaurant partnerships and licensed merch.",
+        "sections": {
+          "competitive_landscape": "ESPN app, Apple TV+ (streaming), OneFootball. None focus on local watch-party discovery.",
+          "customer_segments": "Core: Hispanic-American soccer fans (highest engagement). Secondary: mainstream US sports fans converted by home-country tournament.",
+          "pricing_anchors": "Free with freemium (partner listings at $29/mo per venue). No subscription for consumers.",
+          "channels": "TikTok (fan content), Instagram, Reddit r/MLS, local sports bars as B2B partners.",
+          "trends": "US soccer fandom growing post-USMNT. Streaming rights fragmentation creates discovery gap.",
+          "risks_and_barriers": "Tournament-bound TAM drops sharply post-July 2026. Licensing risk for official tournament branding."
+        },
+        "caveats": ["Product has a narrow post-tournament relevance window — plan pivot strategy"],
+        "addressed_challenges": [],
+        "decision_question_answers": {}
+      }
+    },
+    "metadata": {
+      "product_type": "software",
+      "geography": "US",
+      "difficulty": "medium",
+      "edge_case_type": "time_sensitive",
+      "dataset": "dataset_edge_cases"
+    }
+  }
+]
